@@ -13,6 +13,7 @@ Clase a clase construimos el asistente de la clínica. Vos aplicás lo mismo a t
 | Clase | Tema | Material |
 |---|---|---|
 | 1 | IA, LLM, tokens, alucinaciones y Prompt Engineering | [clase-01](clase-01/) |
+| 3 | JSON, items, nodos, expresiones, IF, Switch y Aggregate en n8n | [clase-03](clase-03/) · [antes de la clase](antes-de-la-clase-3.md) |
 
 El repo se actualiza después de cada clase.
 
@@ -24,3 +25,9 @@ El repo se actualiza después de cada clase.
 | Tokenizer de OpenAI | Ver cómo se corta un texto en tokens | [platform.openai.com/tokenizer](https://platform.openai.com/tokenizer) |
 
 Solo necesitás un navegador (Chrome, Edge o Firefox) y una cuenta de Google para entrar a Groq.
+
+## Herramientas de la Clase 3
+
+| Herramienta | Para qué | Link |
+|---|---|---|
+| n8n Cloud | Construir flujos de automatización en el navegador. Prueba gratuita de 14 días | [app.n8n.cloud/login](https://app.n8n.cloud/login) · [documentación](https://docs.n8n.io/) |
