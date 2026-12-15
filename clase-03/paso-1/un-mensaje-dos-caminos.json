@@ -1,0 +1,179 @@
+{
+  "name": "Clase 3 · PASO 1 · Un mensaje, dos caminos",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4ffd72f0-9a3e-5405-a59f-ee1eae977824",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a40607cb-0914-5da3-87e0-035301486c0f",
+              "name": "paciente",
+              "value": "Jorge Acosta",
+              "type": "string"
+            },
+            {
+              "id": "16eef986-d98a-591e-b616-8408be3d8a8b",
+              "name": "mensaje",
+              "value": "Me duele muchísimo una muela desde anoche, no puedo dormir",
+              "type": "string"
+            },
+            {
+              "id": "a0e40504-e93c-5755-bec6-c0699cc928b9",
+              "name": "categoria",
+              "value": "urgencia",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "481ef647-b1de-5460-943d-6156fd481281",
+      "name": "Mensaje de prueba",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "023dfe2e-f96b-5a0c-b29d-421d2403226f",
+              "leftValue": "={{ $json.categoria }}",
+              "rightValue": "urgencia",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a63e68a6-6a02-52c1-b2ca-95c83b124bb0",
+      "name": "¿Es urgencia?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ea95f84a-ce0c-5330-aa34-3ef5abd16a55",
+              "name": "aviso",
+              "value": "=Urgencia de {{ $json.paciente }}: {{ $json.mensaje }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ceddf23f-0df5-5048-b456-73cbfb8e6bae",
+      "name": "Avisar a Matías",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        680,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "664ed6d8-6f7d-5fcc-94fd-1855565fb531",
+              "name": "respuesta",
+              "value": "=Hola {{ $json.paciente }}, gracias por escribir. Matías te responde en breve.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ca40919b-f864-513b-9917-7781a276f431",
+      "name": "Respuesta automática",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        680,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Mensaje de prueba",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensaje de prueba": {
+      "main": [
+        [
+          {
+            "node": "¿Es urgencia?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Es urgencia?": {
+      "main": [
+        [
+          {
+            "node": "Avisar a Matías",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta automática",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
