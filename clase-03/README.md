@@ -32,15 +32,19 @@ Hoy los mensajes de la clínica, cada uno con la categoría que le puso el promp
 | `Urgencia de {{ $json.paciente }}` | `Urgencia de Jorge Acosta` |
 | `{{ $json.Categoria }}` (con mayúscula) | nada: la clave `Categoria` no existe |
 
-## Los flujos para importar
+## Los flujos para copiar y pegar en n8n
 
-En n8n: botón **+** (arriba a la izquierda) > **New workflow**. Después, menú de los tres puntos junto al nombre > **Import** > **From URL**, pegá la dirección y hacé clic en **Import**.
+Un flujo de n8n es un archivo JSON. Para traerlo a tu n8n:
 
-| Flujo | Qué tiene | Dirección para importar |
+1. Abrí el archivo en GitHub (links de la tabla).
+2. Copialo entero con el botón de copiar: los dos cuadraditos, arriba a la derecha del archivo.
+3. En n8n: botón **+** (arriba a la izquierda) > **New workflow**, hacé clic en un lugar vacío del lienzo y pegá con **Ctrl+V** (en Mac, **Cmd+V**).
+
+| Flujo | Qué tiene | Archivo |
 |---|---|---|
-| PASO 1 terminado | Mensaje de prueba, IF "¿Es urgencia?" y los dos caminos | `https://raw.githubusercontent.com/leanaraque/ai-automation-v3-96965/main/clase-03/paso-1/un-mensaje-dos-caminos.json` |
-| PASO 2, punto de partida | Los seis mensajes del día, un item por mensaje | `https://raw.githubusercontent.com/leanaraque/ai-automation-v3-96965/main/clase-03/inicio/mensajes-del-dia.json` |
-| PASO 2 terminado | Switch por categoría, respuesta de obra social, Aggregate de urgencias y aviso para Matías | `https://raw.githubusercontent.com/leanaraque/ai-automation-v3-96965/main/clase-03/final/mensajes-del-dia.json` |
+| PASO 1 terminado | Mensaje de prueba, IF "¿Es urgencia?" y los dos caminos | [paso-1/un-mensaje-dos-caminos.json](https://github.com/leanaraque/ai-automation-v3-96965/blob/main/clase-03/paso-1/un-mensaje-dos-caminos.json) |
+| PASO 2, punto de partida | Los seis mensajes del día, un item por mensaje | [inicio/mensajes-del-dia.json](https://github.com/leanaraque/ai-automation-v3-96965/blob/main/clase-03/inicio/mensajes-del-dia.json) |
+| PASO 2 terminado | Switch por categoría, respuesta de obra social, Aggregate de urgencias y aviso para Matías | [final/mensajes-del-dia.json](https://github.com/leanaraque/ai-automation-v3-96965/blob/main/clase-03/final/mensajes-del-dia.json) |
 
 ## PASO 1, paso a paso (para rehacerlo en casa)
 
